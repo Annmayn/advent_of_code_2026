@@ -1,4 +1,4 @@
-class Day3Solver:
+class Solver:
     def __init__(self):
         self.input_file = "input03.txt"
         self.grid = self.build_grid(self.input_file)
@@ -51,5 +51,5 @@ class Day3Solver:
         return count
 
 
-solver = Day3Solver()
+solver = Solver()
 print(solver.solve())

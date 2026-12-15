@@ -1,25 +1,40 @@
 # https://adventofcode.com/2026/day/1
+
 import heapq
 from collections import defaultdict
 
-count = defaultdict(int)
-with open('input01.txt') as f:
-    for line in f.readlines():
-        count[line] += 1
-arr = []
-for k, v in count.items():
-    heapq.heappush(arr, (-v, k))
 
-n = 3
-total = 1
-'''
-heapq.heapify(arr) will make it O(N) + O(N) instead of O(NlogN)
-'''
-for i in range(n):
-    _, val = heapq.heappop(arr)
-    total *= int(val)
-print(f"{total=}")
+class Solver:
+    def __init__(self):
+        self.input_file = "input01.txt"
 
+    @staticmethod
+    def read_input(input_file):
+        count = defaultdict(int)
+        with open(input_file) as f:
+            for line in f:
+                count[line] += 1
+        return count
+
+    def solve(self):
+        count = self.read_input(self.input_file)
+        arr = []
+        for k, v in count.items():
+            heapq.heappush(arr, (-v, k))
+
+        n = 3
+        total = 1
+        '''
+        heapq.heapify(arr) will make it O(N) + O(N) instead of O(NlogN)
+        '''
+        for i in range(n):
+            _, val = heapq.heappop(arr)
+            total *= int(val)
+        return total
+
+
+solver = Solver()
+print(solver.solve())
 # Time complexity:
 # N = number of items
 # K = number of unique items
